@@ -156,8 +156,10 @@ export class EtiquetaPTService {
         codigo: valor,
         modelo,
       }));
-      await this.etiquetaProductoTerminadoRepository.insert(etiquetas);
 
+      console.log('Etiquetas a insertar:', etiquetas);
+      let result = await this.etiquetaProductoTerminadoRepository.insert(etiquetas);
+      console.log('Resultado de la inserción:', result);
       return {
         mensaje: 'Etiqueta enviada a impresion correctamente',
         valor,
