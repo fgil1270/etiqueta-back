@@ -35,6 +35,12 @@ const PRINT_OFFSET_Y_PX = Math.round((PRINT_OFFSET_Y_MM / 25.4) * LABEL_DPI);
 const ZPL_DARKNESS = Math.min(30, Math.max(0, Number(process.env.ZPL_DARKNESS ?? 15)));
 const ZPL_PRINT_SPEED = Math.min(14, Math.max(1, Number(process.env.ZPL_PRINT_SPEED ?? 3)));
 
+// Código de barras EAN-13 por modelo
+const CODIGOS_BARRAS_POR_MODELO: Record<string, string> = {
+  LV432820: '3606488042845',
+  LV432920: '3606488042852',
+  LV432922: '3606488322091',
+};
 
 @Injectable()
 export class EtiquetaPTService {
@@ -213,13 +219,7 @@ export class EtiquetaPTService {
 
   private async agregarNumeroAImagen(imagePath: string, x: number, y: number, valor: string, modelo: string): Promise<Buffer> {
     const texto = valor;
-    let codeBar = '';
-
-    if (modelo == 'LV432820') {
-      codeBar = '3606488042845';
-    } else if (modelo == 'LV432920') {
-      codeBar = '3606488042852';
-    }
+    const codeBar = CODIGOS_BARRAS_POR_MODELO[modelo] ?? '';
 
     // Creamos una capa SVG con el número y el código de barras
     // El tamaño del SVG debe ser igual o menor a la imagen original
