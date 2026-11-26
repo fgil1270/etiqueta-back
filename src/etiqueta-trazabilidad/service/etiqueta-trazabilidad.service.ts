@@ -83,7 +83,7 @@ export class EtiquetaTrazabilidadService {
     //se guarda el registro en la base de datos
     const etiqueta = new EtiquetaTrazabilidad();
     etiqueta.codigo = valor;
-    etiqueta.modelo = modelo;
+
     await this.etiquetaTrazabilidadRepository.save(etiqueta);
 
     return {

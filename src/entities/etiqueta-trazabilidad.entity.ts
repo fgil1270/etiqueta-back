@@ -15,7 +15,7 @@ export class EtiquetaTrazabilidad {
     @Column({ type: 'varchar' })
     codigo!: string;
 
-    @Column({ type: 'varchar' })
+    @Column({ type: 'varchar', nullable: true })
     modelo!: string;
 
     @CreateDateColumn({ name: 'created_at', type: 'datetime2' })
