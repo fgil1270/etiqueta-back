@@ -76,7 +76,7 @@ export class EtiquetaPTService {
       }
 
       //se valida que la impresora zebra este conectada por usb
-      const printerConnected = await this.isUsbZebraConnected();
+      /* const printerConnected = await this.isUsbZebraConnected();
 
       if (!printerConnected) {
         //this.logger.warn(`Impresora no conectada por USB: ${ZEBRA_PRINTER_NAME}`);
@@ -88,7 +88,7 @@ export class EtiquetaPTService {
           printerConnected: false,
           printed: false,
         };
-      }
+      } */
 
       //se agrega el numero a la imagen
       const agregaImagenBuffer = await this.agregarNumeroAImagen(imagePath, 205, 80, valor, modelo);
@@ -138,7 +138,7 @@ export class EtiquetaPTService {
       //await this.printImage(tempImagePath);
 
       //manda imprimir la imagen en formato ZPL nativo (sin GDI+, más rápido)
-      const printed = await this.printImageZpl(tempImagePath);
+      /* const printed = await this.printImageZpl(tempImagePath);
 
       if (!printed) {
         this.writeLog(`ERROR: la impresora no confirmó la finalización del trabajo de impresion.`);
@@ -148,7 +148,7 @@ export class EtiquetaPTService {
           printerConnected: true,
           printed: false,
         };
-      }
+      } */
 
       //se guarda la etiqueta en la base de datos
       //se crea la cantidad de registros de acuerdo al total de etiquetas a imprimir totalEtiquetas
